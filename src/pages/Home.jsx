@@ -14,7 +14,10 @@ export default function Home() {
       <section className="hero">
         <div className="wrap hero-in">
           <div>
-            <h1>Spices and masalas, from Karachi.</h1>
+            <div className="hero-title">
+              <div className="hero-logo"><img src={`${import.meta.env.BASE_URL}logo.png`} alt="Tahir Masala logo" /></div>
+              <h1>Spices and masalas, from Karachi.</h1>
+            </div>
             <p>Whole and ground spices and ready masalas, in {products.length} products. Choose what you need and send your order on WhatsApp.</p>
             <div className="row">
               <Link className="btn btn-light" to="/products">Shop Now</Link>
@@ -35,7 +38,7 @@ export default function Home() {
       <section className="section soft">
         <div className="wrap split">
           <div><h2>About Tahir Masala</h2><p>{CONTENT.intro}</p><Link className="btn btn-ghost" to="/about">About Us</Link></div>
-          <div><h2>Our story</h2><p className={CONTENT.story.introduction.startsWith('[') ? 'placeholder' : ''}>{CONTENT.story.introduction}</p><Link className="btn btn-ghost" to="/our-story">Read Our Story</Link></div>
+          <div><h2>Our story</h2><p>{CONTENT.storyPreview}</p><Link className="btn btn-ghost" to="/our-story">Read Our Story</Link></div>
         </div>
       </section>
 
@@ -58,3 +61,4 @@ export default function Home() {
     </>
   )
 }
+
