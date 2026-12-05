@@ -5,16 +5,16 @@ import PageHead from '../components/PageHead.jsx'
 import ProductImage from '../components/ProductImage.jsx'
 import { useCart } from '../context/CartContext.jsx'
 import { getProduct } from '../data/products.js'
-import { waLink } from '../config.js'
+import { CONFIG, waLink } from '../config.js'
 
 export default function Cart() {
   const { items, count, setQty, remove, clear } = useCart()
   const [name, setName] = useState('')
   const rows = items.map((i) => ({ ...i, product: getProduct(i.id) })).filter((r) => r.product)
-  const order = () => {
+  const order = (number) => {
     const lines = rows.map((r, n) => `${n + 1}. ${r.product.english}${r.product.urdu ? ` (${r.product.urdu})` : ''} x ${r.qty}`)
     const text = `Assalam o Alaikum, I would like to order from Tahir Masala.\n${name.trim() ? `Name: ${name.trim()}\n` : ''}\nItems:\n${lines.join('\n')}\n\nTotal items: ${count}`
-    window.open(waLink(text), '_blank', 'noopener')
+    window.open(waLink(text, number), '_blank', 'noopener')
   }
   return (
     <>
@@ -42,7 +42,10 @@ export default function Cart() {
               <h2>Your order</h2>
               <p>{rows.length} {rows.length === 1 ? 'product' : 'products'}, {count} {count === 1 ? 'item' : 'items'} in total</p>
               <label>Your name (optional)<input value={name} onChange={(e) => setName(e.target.value)} /></label>
-              <button className="btn" onClick={order}><MessageCircle size={16} /> Order on WhatsApp</button>
+              <p className="muted small">Choose a WhatsApp number to send your order to:</p>
+              {CONFIG.whatsappNumbers.map((w) => (
+                <button key={w.number} className="btn" onClick={() => order(w.number)}><MessageCircle size={16} /> Order on WhatsApp {w.display}</button>
+              ))}
               <button className="btn btn-ghost" onClick={clear}>Clear cart</button>
             </aside>
           </div>
@@ -51,3 +54,4 @@ export default function Cart() {
     </>
   )
 }
+
