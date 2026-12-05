@@ -5,7 +5,7 @@ import Logo from './Logo.jsx'
 import { useCart } from '../context/CartContext.jsx'
 
 const links = [
-  ['/', 'Home'], ['/products', 'Products'], ['/our-story', 'Our Story'], ['/about', 'About Us'], ['/contact', 'Contact Us'],
+  ['/', 'Home'], ['/products', 'Products'], ['/about', 'About Us'], ['/contact', 'Contact Us'],
 ]
 
 export default function Header() {
@@ -14,7 +14,7 @@ export default function Header() {
   return (
     <header className="header">
       <div className="wrap header-in">
-        <Logo />
+        <Logo height={56} withName />
         <nav className={`nav ${open ? 'open' : ''}`} aria-label="Main">
           {links.map(([to, label]) => (
             <NavLink key={to} to={to} end={to === '/'} onClick={() => setOpen(false)}>{label}</NavLink>
@@ -33,3 +33,4 @@ export default function Header() {
     </header>
   )
 }
+
