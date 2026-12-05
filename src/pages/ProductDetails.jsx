@@ -19,7 +19,10 @@ export default function ProductDetails() {
   return (
     <>
       <section className="wrap section detail">
-        <ProductImage product={product} large />
+        <div>
+          <ProductImage product={product} large />
+          <p className="muted small">Illustrated visual, not a product photograph.</p>
+        </div>
         <div>
           <Link to="/products" className="muted">← All products</Link>
           <h1>{product.english}</h1>
@@ -28,6 +31,7 @@ export default function ProductDetails() {
           {product.description
             ? <p>{product.description}</p>
             : <p className="placeholder">[Product description to be added.]</p>}
+          <p className="muted small">For pack sizes and availability, message us on WhatsApp.</p>
           <dl className="info">
             <dt>Category</dt><dd>{product.category}</dd>
             <dt>Urdu name</dt><dd lang="ur" dir="rtl" className="urdu">{product.urdu}</dd>
@@ -50,3 +54,4 @@ export default function ProductDetails() {
     </>
   )
 }
+
