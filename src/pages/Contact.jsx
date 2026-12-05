@@ -21,16 +21,22 @@ export default function Contact() {
       <section className="wrap section contact">
         <div>
           <ul className="clist">
-            <li><MessageCircle size={20} /><a href={waLink()} target="_blank" rel="noreferrer">WhatsApp {CONFIG.whatsappDisplay}</a></li>
+            {CONFIG.whatsappNumbers.map((w) => (
+              <li key={w.number}><MessageCircle size={20} /><a href={waLink('', w.number)} target="_blank" rel="noreferrer">WhatsApp {w.display}</a></li>
+            ))}
             <li><Phone size={20} /><a href={`tel:${CONFIG.phoneHref}`}>{CONFIG.phone}</a></li>
             <li><Mail size={20} />{CONFIG.email ? <a href={`mailto:${CONFIG.email}`}>{CONFIG.email}</a> : <span className="placeholder">[Email address to be added]</span>}</li>
             {CONFIG.branches.map((b) => (
-              <li key={b.name}><MapPin size={20} /><span><strong>{b.name}</strong><br />{b.address}<br /><a href={mapLink(b.plus)} target="_blank" rel="noreferrer">Open in Google Maps</a></span></li>
+              <li key={b.name}><MapPin size={20} /><span><strong>{b.name}</strong><br />{b.address}<br /><a href={mapLink(b.mapQuery)} target="_blank" rel="noreferrer">Open in Google Maps</a></span></li>
             ))}
             <li><Instagram size={20} /><a href={CONFIG.instagram} target="_blank" rel="noreferrer">Instagram</a></li>
             <li><Facebook size={20} /><a href={CONFIG.facebook} target="_blank" rel="noreferrer">Facebook</a></li>
           </ul>
-          <a className="btn" href={waLink('Assalam o Alaikum')} target="_blank" rel="noreferrer"><MessageCircle size={16} /> Chat on WhatsApp</a>
+          <div className="row">
+            {CONFIG.whatsappNumbers.map((w) => (
+              <a key={w.number} className="btn" href={waLink('Assalam o Alaikum', w.number)} target="_blank" rel="noreferrer"><MessageCircle size={16} /> Chat {w.display}</a>
+            ))}
+          </div>
         </div>
         <form onSubmit={submit} className="form">
           <h2>Send us a message</h2>
@@ -45,8 +51,9 @@ export default function Contact() {
       </section>
       <section className="wrap section">
         <div className="chips">{CONFIG.branches.map((b, i) => <button key={b.name} className={`chip ${branch === i ? 'on' : ''}`} onClick={() => setBranch(i)}>{b.name}</button>)}</div>
-        <iframe className="map" title={`Map: ${CONFIG.branches[branch].name}`} src={map(CONFIG.branches[branch].plus)} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+        <iframe className="map" title={`Map: ${CONFIG.branches[branch].name}`} src={map(CONFIG.branches[branch].mapQuery)} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
       </section>
     </>
   )
 }
+
