@@ -14,7 +14,7 @@ export default function Header() {
   return (
     <header className="header">
       <div className="wrap header-in">
-        <Logo height={56} withName />
+        <Logo />
         <nav className={`nav ${open ? 'open' : ''}`} aria-label="Main">
           {links.map(([to, label]) => (
             <NavLink key={to} to={to} end={to === '/'} onClick={() => setOpen(false)}>{label}</NavLink>
