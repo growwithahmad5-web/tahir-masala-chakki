@@ -9,8 +9,9 @@ export default function ProductImage({ product, large }) {
       {failed ? (
         <span className="pimg-fallback urdu" lang="ur" dir="rtl">{product.urdu}</span>
       ) : (
-        <img src={imageFor(product)} alt={product.english} loading="lazy" onError={() => setFailed(true)} />
+        <img src={imageFor(product)} alt={`Illustration of ${product.english}`} loading="lazy" onError={() => setFailed(true)} />
       )}
     </div>
   )
 }
+
