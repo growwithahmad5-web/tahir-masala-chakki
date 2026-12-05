@@ -36,9 +36,8 @@ export default function Home() {
       </section>
 
       <section className="section soft">
-        <div className="wrap split">
+        <div className="wrap split single">
           <div><h2>About Tahir Masala</h2><p>{CONTENT.intro}</p><Link className="btn btn-ghost" to="/about">About Us</Link></div>
-          <div><h2>Our story</h2><p>{CONTENT.storyPreview}</p><Link className="btn btn-ghost" to="/our-story">Read Our Story</Link></div>
         </div>
       </section>
 
