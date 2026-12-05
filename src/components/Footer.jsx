@@ -16,7 +16,6 @@ export default function Footer() {
           <h3>Quick links</h3>
           <ul>
             <li><Link to="/products">Products</Link></li>
-            <li><Link to="/our-story">Our Story</Link></li>
             <li><Link to="/about">About Us</Link></li>
             <li><Link to="/contact">Contact Us</Link></li>
             <li><Link to="/cart">Shopping Cart</Link></li>
@@ -37,3 +36,4 @@ export default function Footer() {
     </footer>
   )
 }
+
