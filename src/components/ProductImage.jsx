@@ -85,7 +85,7 @@ export default function ProductImage({ product, large, imageType }) {
 
   const preferredImage =
     imageType === 'packet'
-      ? imageFor(product)
+      ? `/products/packets/${product.id}.jpg`
       : imageType === 'spice' && isPowder && directBowlImages[product.id]
         ? directBowlImages[product.id]
         : imageType === 'spice' && isPowder && openImageUrl
