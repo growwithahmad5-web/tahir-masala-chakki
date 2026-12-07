@@ -98,20 +98,24 @@ export default function ProductImage({ product, large, imageType }) {
           : imageFor(product))
 
   const imagePath = useLocalFallback ? imageFor(product) : preferredImage
+  const usesSlugPhoto = product.id <= 44 && imageType !== 'packet'
 
   return (
     <div className={`pimg ${large ? 'large' : ''}`}>
-      {failed ? (
-        <span className="pimg-fallback urdu" lang="ur" dir="rtl">
-          {product.urdu}
-        </span>
+      {failed || (usesSlugPhoto && !slugPhoto) ? (
+        <div className="pimg-fallback product-img--placeholder" role="img" aria-label={`${product.english} - Tahir Masala`}>
+          <span>Tahir Masala</span>
+          <small>{product.english}</small>
+        </div>
       ) : (
         <img
           src={imagePath}
           alt={`${product.english} - Tahir Masala`}
           loading="lazy"
           onError={() => {
-            if (!useLocalFallback && preferredImage !== imageFor(product)) {
+            if (usesSlugPhoto) {
+              setFailed(true)
+            } else if (!useLocalFallback && preferredImage !== imageFor(product)) {
               setUseLocalFallback(true)
             } else {
               setFailed(true)
