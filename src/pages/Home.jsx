@@ -1,4 +1,3 @@
-
 import { Link } from 'react-router-dom'
 import { MessageCircle, MapPin, ListChecks, Store } from 'lucide-react'
 import ProductCard from '../components/ProductCard.jsx'
@@ -69,12 +68,20 @@ export default function Home() {
       </section>
 
       <section className="section soft">
-        <div className="wrap split single">
-          <div>
+        <div className="wrap split about-shop-layout">
+          <div className="about-shop-copy">
             <h2>About Tahir Masala</h2>
             <p>{CONTENT.intro}</p>
             <Link className="btn btn-ghost" to="/about">About Us</Link>
           </div>
+          <figure className="about-shop-photo">
+            <img
+              src={`${import.meta.env.BASE_URL}Gemini_Generated_Image_2fyvfq2fyvfq2fyv.jpg`}
+              alt="Tahir Masala shop front in Karachi"
+              loading="lazy"
+            />
+            <figcaption><Store size={15} /> Our shop in Karachi</figcaption>
+          </figure>
         </div>
       </section>
 
