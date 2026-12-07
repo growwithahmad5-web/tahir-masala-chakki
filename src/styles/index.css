@@ -128,3 +128,8 @@ input,textarea{font:inherit;padding:11px 12px;border:1px solid var(--line);borde
   .pimg-fallback{font-size:1.2rem}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Branded placeholder for spice products whose matching photo is not uploaded yet. */
+.pimg-fallback.product-img--placeholder{width:100%;height:100%;min-height:180px;aspect-ratio:4/5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;color:#b91c1c;background:#fff;border:1px dashed #f3b4b4;border-radius:8px;padding:12px}
+.pimg-fallback.product-img--placeholder span{font-weight:700;font-size:1.1rem}
+.pimg-fallback.product-img--placeholder small{color:#6b7280;font-size:.82rem}
