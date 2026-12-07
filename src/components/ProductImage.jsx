@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { imageFor } from '../data/products.js'
 
-// Real ingredient and loose-masala photographs hosted on Wikimedia Commons.
-// Tahir Masala's own packet photographs will be added separately when supplied.
+// Ingredient photographs are attempted first for the Spice Powder view.
+// If an external photo or a packet-specific file is unavailable, use the
+// product's existing local image in /public/products/<id>.jpg.
 const openSpiceFiles = {
   1: "Red Chili Powder (Lall Mirch) (49695826571).jpg",
   2: "Red chilli whole dandi cut.JPG",
@@ -48,46 +49,30 @@ const openSpiceFiles = {
   42: "Curry Powder.JPG",
   43: "Garam Masala 1.jpg",
   44: "Spice box with various blends.jpg",
-  45: "Garam Masala.JPG",
-  46: "Curry Powder.JPG",
-  47: "Chaatmasala.jpg",
-  48: "Garam Masala 1.jpg",
-  49: "Spice box with various blends.jpg",
-  50: "Garam Masala.JPG",
-  51: "Curry Powder.JPG",
-  52: "Chaatmasala.jpg",
-  53: "Garam Masala 1.jpg",
-  54: "Spice box with various blends.jpg",
-  55: "Garam Masala.JPG",
-  56: "Curry Powder.JPG",
-  57: "Chaatmasala.jpg",
-  58: "Garam Masala 1.jpg",
-  59: "Spice box with various blends.jpg",
-  60: "Garam Masala.JPG",
-  61: "Curry Powder.JPG",
-  62: "Chaatmasala.jpg",
-  63: "Garam Masala 1.jpg",
-  64: "Spice box with various blends.jpg",
-  65: "Garam Masala.JPG",
-  66: "Curry Powder.JPG",
-  67: "Chaatmasala.jpg",
-  68: "Garam Masala 1.jpg",
-  69: "Spice box with various blends.jpg"
 }
 
 export default function ProductImage({ product, large, imageType }) {
+  const [useLocalFallback, setUseLocalFallback] = useState(false)
   const [failed, setFailed] = useState(false)
+
+  useEffect(() => {
+    setUseLocalFallback(false)
+    setFailed(false)
+  }, [product.id, imageType])
+
   const openFile = openSpiceFiles[product.id]
   const openImageUrl = openFile
     ? `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(openFile)}?width=960`
     : null
 
-  const imagePath =
+  const preferredImage =
     imageType === 'packet'
       ? `/products/packets/${product.id}.jpg`
       : imageType === 'spice' && openImageUrl
         ? openImageUrl
         : imageFor(product)
+
+  const imagePath = useLocalFallback ? imageFor(product) : preferredImage
 
   return (
     <div className={`pimg ${large ? 'large' : ''}`}>
@@ -100,7 +85,13 @@ export default function ProductImage({ product, large, imageType }) {
           src={imagePath}
           alt={`${product.english} - Tahir Masala`}
           loading="lazy"
-          onError={() => setFailed(true)}
+          onError={() => {
+            if (!useLocalFallback && preferredImage !== imageFor(product)) {
+              setUseLocalFallback(true)
+            } else {
+              setFailed(true)
+            }
+          }}
         />
       )}
     </div>
