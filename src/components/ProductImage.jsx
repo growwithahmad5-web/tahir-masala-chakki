@@ -79,7 +79,9 @@ export default function ProductImage({ product, large, imageType }) {
   }, [product.id, imageType])
 
   const isPowder = powderIds.has(product.id)
-  const openFile = isPowder ? openSpiceFiles[product.id] : null
+  // Wikimedia Commons source photos are mapped for all 44 loose-spice products.
+  // Packet products (45–69) never use this map.
+  const openFile = product.id <= 44 ? openSpiceFiles[product.id] : null
   const openImageUrl = openFile
     ? `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(openFile)}?width=960`
     : null
@@ -88,21 +90,24 @@ export default function ProductImage({ product, large, imageType }) {
   // Packet products (45–69) keep their existing image path and behavior unchanged.
   const slugPhoto = product.id <= 44 ? productImageSrc(product.english) : undefined
 
+  const isLooseSpice = product.id >= 1 && product.id <= 44 && imageType !== 'packet'
+
   const preferredImage =
     imageType === 'packet'
       ? `/products/packets/${product.id}.jpg`
-      : slugPhoto || (imageType === 'spice' && isPowder && directBowlImages[product.id]
-        ? directBowlImages[product.id]
-        : imageType === 'spice' && isPowder && openImageUrl
-          ? openImageUrl
-          : imageFor(product))
+      : isLooseSpice
+        ? (slugPhoto || openImageUrl || directBowlImages[product.id] || imageFor(product))
+        : (imageType === 'spice' && isPowder && directBowlImages[product.id]
+          ? directBowlImages[product.id]
+          : imageType === 'spice' && isPowder && openImageUrl
+            ? openImageUrl
+            : imageFor(product))
 
   const imagePath = useLocalFallback ? imageFor(product) : preferredImage
-  const usesSlugPhoto = product.id <= 44 && imageType !== 'packet'
 
   return (
     <div className={`pimg ${large ? 'large' : ''}`}>
-      {failed || (usesSlugPhoto && !slugPhoto) ? (
+      {failed ? (
         <div className="pimg-fallback product-img--placeholder" role="img" aria-label={`${product.english} - Tahir Masala`}>
           <span>Tahir Masala</span>
           <small>{product.english}</small>
@@ -113,9 +118,7 @@ export default function ProductImage({ product, large, imageType }) {
           alt={`${product.english} - Tahir Masala`}
           loading="lazy"
           onError={() => {
-            if (usesSlugPhoto) {
-              setFailed(true)
-            } else if (!useLocalFallback && preferredImage !== imageFor(product)) {
+            if (!useLocalFallback && preferredImage !== imageFor(product)) {
               setUseLocalFallback(true)
             } else {
               setFailed(true)
