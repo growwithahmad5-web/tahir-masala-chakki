@@ -4,6 +4,14 @@ import { imageFor } from '../data/products.js'
 // Ingredient photographs are attempted first for the Spice Powder view.
 // If an external photo or a packet-specific file is unavailable, use the
 // product's existing local image in /public/products/<id>.jpg.
+const directBowlImages = {
+  1: 'https://images.unsplash.com/photo-1547332226-395d746d139a?auto=format&fit=crop&fm=jpg&q=85&w=1200',
+  8: 'https://spicefix.com/cdn/shop/files/Corianderpowderwhitebowl_1024x1024%402x.jpg?v=1742564498',
+  10: 'https://spicefix.com/cdn/shop/files/Cuminpowderwhitebowl_2048x.jpg?v=1741710863',
+  14: 'https://spicelinks.in/products/images/Garam-mashala-powder.png',
+  15: 'https://spicefix.com/cdn/shop/files/Turmericpowderwhitebowl_300x300.jpg?v=1741711097',
+}
+
 const openSpiceFiles = {
   1: "Red Chili Powder (Lall Mirch) (49695826571).jpg",
   2: "Red chilli whole dandi cut.JPG",
@@ -68,9 +76,11 @@ export default function ProductImage({ product, large, imageType }) {
   const preferredImage =
     imageType === 'packet'
       ? `/products/packets/${product.id}.jpg`
-      : imageType === 'spice' && openImageUrl
-        ? openImageUrl
-        : imageFor(product)
+      : imageType === 'spice' && directBowlImages[product.id]
+        ? directBowlImages[product.id]
+        : imageType === 'spice' && openImageUrl
+          ? openImageUrl
+          : imageFor(product)
 
   const imagePath = useLocalFallback ? imageFor(product) : preferredImage
 
