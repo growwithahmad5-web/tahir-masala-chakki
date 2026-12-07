@@ -7,7 +7,7 @@ import { waLink } from '../config.js'
 import { CONTENT } from '../content.js'
 
 const featured = [1, 8, 10, 14, 41, 50, 53, 54].map((id) => products.find((p) => p.id === id))
-const mosaic = products.filter((p) => p.category === 'Spices').slice(0, 24)
+const mosaic = products.filter((p) => p.category === 'Masala').slice(0, 24)
 
 const orderMessage = 'Assalam o Alaikum, I would like to order from Tahir Masala.'
 const whatsappNumbers = [
@@ -42,6 +42,19 @@ export default function Home() {
               </span>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="brand-marquee" aria-label="Pure spices, authentic flavour, premium quality">
+        <div className="brand-marquee-track">
+          {[0, 1].map((copy) => (
+            <div className="brand-marquee-group" key={copy} aria-hidden={copy === 1 ? 'true' : undefined}>
+              <span>PURE SPICES</span><i>✦</i>
+              <span>AUTHENTIC FLAVOUR</span><i>✦</i>
+              <span>PREMIUM QUALITY</span><i>✦</i>
+              <span>TAHIR MASALA CHAKKI</span><i>✦</i>
+            </div>
+          ))}
         </div>
       </section>
 
