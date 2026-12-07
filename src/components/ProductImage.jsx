@@ -17,6 +17,10 @@ const directBowlImages = {
   42: 'https://www.santamauraspice.com/cdn/shop/files/curry-powder-featured-image.png?v=1774585052',
 }
 
+// Only ground powders and ready-mix masalas use the bowl-photo treatment.
+// Whole spices and packet products are deliberately left unchanged.
+const powderIds = new Set([1, 8, 10, 12, 14, 15, 16, 17, 32, 35, 38, 40, 41, 42, 43, 44])
+
 const openSpiceFiles = {
   1: "Red Chili Powder (Lall Mirch) (49695826571).jpg",
   2: "Red chilli whole dandi cut.JPG",
@@ -73,7 +77,8 @@ export default function ProductImage({ product, large, imageType }) {
     setFailed(false)
   }, [product.id, imageType])
 
-  const openFile = openSpiceFiles[product.id]
+  const isPowder = powderIds.has(product.id)
+  const openFile = isPowder ? openSpiceFiles[product.id] : null
   const openImageUrl = openFile
     ? `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(openFile)}?width=960`
     : null
@@ -81,9 +86,9 @@ export default function ProductImage({ product, large, imageType }) {
   const preferredImage =
     imageType === 'packet'
       ? `/products/packets/${product.id}.jpg`
-      : imageType === 'spice' && directBowlImages[product.id]
+      : imageType === 'spice' && isPowder && directBowlImages[product.id]
         ? directBowlImages[product.id]
-        : imageType === 'spice' && openImageUrl
+        : imageType === 'spice' && isPowder && openImageUrl
           ? openImageUrl
           : imageFor(product)
 
