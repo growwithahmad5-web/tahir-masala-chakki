@@ -12,8 +12,11 @@ export default function Products() {
     const s = q.trim().toLowerCase()
 
     return products.filter((p) => {
+      // Spice Powder includes the full spice range, including packet masalas.
       const categoryMatch =
-        cat === 'All' || p.category === 'Packet Masala'
+        cat === 'All' ||
+        cat === 'Spice Powder' ||
+        (cat === 'Packet Masala' && p.category === 'Packet Masala')
 
       const searchMatch =
         !s || [p.english, p.roman, p.urdu]
