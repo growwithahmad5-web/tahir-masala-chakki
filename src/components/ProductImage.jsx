@@ -5,7 +5,7 @@ import { imageFor } from '../data/products.js'
 // If an external photo or a packet-specific file is unavailable, use the
 // product's existing local image in /public/products/<id>.jpg.
 const directBowlImages = {
-  1: 'https://images.unsplash.com/photo-1547332226-395d746d139a?auto=format&fit=crop&fm=jpg&q=85&w=1200',
+  1: 'https://images.unsplash.com/photo-1547332226-395d746d139a?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=85&w=1200',
   8: 'https://spicefix.com/cdn/shop/files/Corianderpowderwhitebowl_1024x1024%402x.jpg?v=1742564498',
   10: 'https://spicefix.com/cdn/shop/files/Cuminpowderwhitebowl_2048x.jpg?v=1741710863',
   14: 'https://spicelinks.in/products/images/Garam-mashala-powder.png',
