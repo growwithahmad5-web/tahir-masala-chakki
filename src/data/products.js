@@ -45,7 +45,6 @@ export const products = [
   { id: 40, urdu: 'دہی بڑہ مصالحہ', roman: 'Dahi Bara Masala', english: 'Dahi Bhalla Masala', category: 'Spices', description: 'A ready masala for preparing dahi bara (dahi bhalla).' },
   { id: 41, urdu: 'چاٹ مصالحہ', roman: 'Chaat Masala', english: 'Chaat Masala', category: 'Spices', description: 'A ready seasoning masala for chaat.' },
   { id: 42, urdu: 'فنگر چپس مصالحہ', roman: 'Finger Chips Masala', english: 'Finger Chips (Fries) Masala', category: 'Spices', description: 'A ready masala for seasoning finger chips (fries).' },
-  { id: 43, urdu: 'اچار مصالحہ', roman: 'Achar Masala', english: 'Pickle Masala', category: 'Spices', description: 'A ready masala for making pickle (achar).' },
   { id: 44, urdu: 'پکوڑہ مکس مصالحہ', roman: 'Pakora Mix Masala', english: 'Pakora Mix Masala', category: 'Spices', description: 'A ready masala mix for pakoras.' },
   { id: 45, urdu: 'اسپیشل وائٹ قورمہ', roman: 'Special White Qorma', english: 'Special White Korma', category: 'Packet Masala', description: 'A ready masala for preparing special white korma.' },
   { id: 46, urdu: 'چکن بروسٹ', roman: 'Chicken Broast', english: 'Chicken Broast (Masala)', category: 'Packet Masala', description: 'A ready masala for chicken broast.' },
