@@ -1,4 +1,3 @@
-
 import { useMemo, useState } from 'react'
 import { Search } from 'lucide-react'
 import PageHead from '../components/PageHead.jsx'
@@ -13,17 +12,12 @@ export default function Products() {
     const s = q.trim().toLowerCase()
 
     return products.filter((p) => {
-      const isSpice = p.category === 'Spices'
-      const isPacket = p.category === 'Packet Masala'
-
       const categoryMatch =
-        cat === 'All' ||
-        (cat === 'Spice Powder' && (isSpice || isPacket)) ||
-        (cat === 'Packet Masala' && isPacket)
+        cat === 'All' || p.category === 'Packet Masala'
 
       const searchMatch =
         !s || [p.english, p.roman, p.urdu]
-          .some((t) => t.toLowerCase().includes(s))
+          .some((t) => (t || '').toLowerCase().includes(s))
 
       return categoryMatch && searchMatch
     })
@@ -32,8 +26,7 @@ export default function Products() {
   return (
     <>
       <PageHead title="Products">
-        Explore our complete collection of authentic spices and
-        premium packet masalas.
+        Explore our complete collection of authentic spices and premium packet masalas.
       </PageHead>
 
       <section className="wrap section">
@@ -69,13 +62,9 @@ export default function Products() {
           <div className="grid">
             {list.map((p) => (
               <ProductCard
-                key={`${p.id}-${cat}`}
+                key={p.id}
                 product={p}
-                imageType={
-                  cat === 'Spice Powder' ? 'spice' :
-                  cat === 'Packet Masala' ? 'packet' :
-                  undefined
-                }
+                imageType={p.category === 'Packet Masala' ? 'packet' : undefined}
               />
             ))}
           </div>
