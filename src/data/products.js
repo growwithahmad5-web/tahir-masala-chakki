@@ -22,7 +22,7 @@ export default function Products() {
         (cat === 'Packet Masala' && p.category === 'Packet Masala')
 
       const searchMatch =
-        !s || [p.english, p.roman, p.urdu]
+        !s || [p., p.roman, p.urdu]
           .some((t) => t.toLowerCase().includes(s))
 
       return categoryMatch && searchMatch
@@ -71,9 +71,9 @@ export default function Products() {
                 key={`${p.id}-${cat}`}
                 product={p}
                 imageType={
-                  cat === 'Spices' ? 'spice' :
+                  cat === 
                   cat === 'Packet Masala' ? 'packet' :
-                  p.category === 'Packet Masala' ? 'packet' : 'spice'
+                  p.category === 'Packet Masala' ? 'packet' : 
                 }
               />
             ))}
