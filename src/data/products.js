@@ -1,78 +1,89 @@
-// All 69 products, in the exact order supplied. Descriptions are based only on the product names; edit `description` to add more.
-// Images: put files in /public/products/ named 1.jpg ... 69.jpg (matching `id`). These are illustrated visuals, not photographs.
-export const CATEGORIES = ['All', 'Spices', 'Packet Masala']
 
-export const products = [
-  { id: 1, urdu: 'لال مرچ پوڈر', roman: 'Lal Mirch Powder', english: 'Red Chilli Powder', category: 'Spices', description: 'Ground red chilli, used to add heat and colour to dishes.' },
-  { id: 2, urdu: 'لال مرچ ثابت', roman: 'Lal Mirch Sabit', english: 'Whole Red Chilli', category: 'Spices', description: 'Red chilli in its whole form, with the pods left intact.' },
-  { id: 3, urdu: 'لال مرچ کٹر', roman: 'Lal Mirch Kutar', english: 'Crushed Red Chilli', category: 'Spices', description: 'Red chilli coarsely crushed into flakes rather than ground to a fine powder.' },
-  { id: 4, urdu: 'لال مرچ مارواڑی', roman: 'Lal Mirch Marwari', english: 'Marwari Red Chilli', category: 'Spices', description: 'Red chilli of the Marwari type, as named in our range.' },
-  { id: 5, urdu: 'لال مرچ پھیکی', roman: 'Lal Mirch Phiki', english: 'Mild Red Chilli', category: 'Spices', description: 'A mild red chilli, for cooking where less heat is wanted.' },
-  { id: 6, urdu: 'دھنیہ ثابت', roman: 'Dhaniya Sabit', english: 'Whole Coriander', category: 'Spices', description: 'Coriander seeds in whole form.' },
-  { id: 7, urdu: 'دھنیہ کٹر', roman: 'Dhaniya Kutar', english: 'Crushed Coriander', category: 'Spices', description: 'Coriander seeds coarsely crushed.' },
-  { id: 8, urdu: 'دھنیہ پوڈر', roman: 'Dhaniya Powder', english: 'Coriander Powder', category: 'Spices', description: 'Coriander seeds ground into a powder.' },
-  { id: 9, urdu: 'زیرہ ثابت', roman: 'Zeera Sabit', english: 'Whole Cumin', category: 'Spices', description: 'Cumin seeds in whole form.' },
-  { id: 10, urdu: 'زیرہ پوڈر', roman: 'Zeera Powder', english: 'Cumin Powder', category: 'Spices', description: 'Cumin seeds ground into a powder.' },
-  { id: 11, urdu: 'کالی مرچ ثابت', roman: 'Kali Mirch Sabit', english: 'Whole Black Pepper', category: 'Spices', description: 'Black pepper in whole form (peppercorns).' },
-  { id: 12, urdu: 'کالی مرچ پوڈر', roman: 'Kali Mirch Powder', english: 'Black Pepper Powder', category: 'Spices', description: 'Black pepper ground into a powder.' },
-  { id: 13, urdu: 'گرم مصالحہ ثابت', roman: 'Garam Masala Sabit', english: 'Whole Garam Masala', category: 'Spices', description: 'Garam masala as a whole-spice mix, for use whole or for grinding as needed.' },
-  { id: 14, urdu: 'گرم مصالحہ پوڈر', roman: 'Garam Masala Powder', english: 'Garam Masala Powder', category: 'Spices', description: 'Garam masala as a ground powder blend.' },
-  { id: 15, urdu: 'ہلدی', roman: 'Haldi', english: 'Turmeric', category: 'Spices', description: 'Turmeric, the yellow spice used in everyday cooking.' },
-  { id: 16, urdu: 'کھٹائی پوڈر', roman: 'Khatai Powder', english: 'Sour Powder', category: 'Spices', description: 'A sour powder used to add tang to dishes.' },
-  { id: 17, urdu: 'کچری پوڈر', roman: 'Kachri Powder', english: 'Dried Wild Melon (Kachri) Powder', category: 'Spices', description: 'A powder made from kachri, a dried wild melon used in cooking.' },
-  { id: 18, urdu: 'لاہوری نمک', roman: 'Lahori Namak', english: 'Lahori Salt', category: 'Spices', description: 'Lahori salt (Lahori namak), a type of salt for the kitchen.' },
-  { id: 19, urdu: 'کالا نمک', roman: 'Kala Namak', english: 'Black Salt', category: 'Spices', description: 'Black salt (kala namak), a type of salt used for seasoning.' },
-  { id: 20, urdu: 'بڑی الائچی', roman: 'Bari Elaichi', english: 'Black (Large) Cardamom', category: 'Spices', description: 'Black (large) cardamom pods, sold whole.' },
-  { id: 21, urdu: 'چھوٹی الائچی', roman: 'Chhoti Elaichi', english: 'Green (Small) Cardamom', category: 'Spices', description: 'Green (small) cardamom pods, sold whole.' },
-  { id: 22, urdu: 'اجوائن', roman: 'Ajwain', english: 'Carom Seeds', category: 'Spices', description: 'Carom seeds (ajwain), sold whole.' },
-  { id: 23, urdu: 'لونگ', roman: 'Laung', english: 'Cloves', category: 'Spices', description: 'Cloves (laung), sold whole.' },
-  { id: 24, urdu: 'بادیان', roman: 'Badiyan', english: 'Star Anise', category: 'Spices', description: 'Star anise (badiyan), the star-shaped spice, sold whole.' },
-  { id: 25, urdu: 'جائفل', roman: 'Jaiphal', english: 'Nutmeg', category: 'Spices', description: 'Nutmeg (jaiphal), sold as a whole spice.' },
-  { id: 26, urdu: 'جوینتری', roman: 'Jointri', english: 'Mace (Javitri)', category: 'Spices', description: 'Mace (javitri), sold as a whole spice.' },
-  { id: 27, urdu: 'پپلی', roman: 'Pipli', english: 'Long Pepper', category: 'Spices', description: 'Long pepper (pipli), sold as a whole spice.' },
-  { id: 28, urdu: 'اناردانہ', roman: 'Anardana', english: 'Dried Pomegranate Seeds', category: 'Spices', description: 'Dried pomegranate seeds (anardana), used to add a tangy note to cooking.' },
-  { id: 29, urdu: 'آلو بخارہ', roman: 'Aloo Bukhara', english: 'Dried Plum', category: 'Spices', description: 'Dried plum (aloo bukhara).' },
-  { id: 30, urdu: 'سونف', roman: 'Saunf', english: 'Fennel Seeds', category: 'Spices', description: 'Fennel seeds (saunf), sold whole.' },
-  { id: 31, urdu: 'سونٹھ', roman: 'Sonth', english: 'Dry Ginger', category: 'Spices', description: 'Dry ginger (sonth), ginger in dried form.' },
-  { id: 32, urdu: 'لہسن پاؤڈر', roman: 'Lehsan Powder', english: 'Garlic Powder', category: 'Spices', description: 'Garlic in ground powder form.' },
-  { id: 33, urdu: 'کھوپرہ', roman: 'Khopra', english: 'Dry Coconut', category: 'Spices', description: 'Dry coconut (khopra).' },
-  { id: 34, urdu: 'دھکنی مرچ ثابت', roman: 'Dhakni Mirch Sabit', english: 'Whole Dhakni Chilli', category: 'Spices', description: 'Whole dhakni chilli, with the chilli kept intact.' },
-  { id: 35, urdu: 'دھکنی مرچ پوڈر', roman: 'Dhakni Mirch Powder', english: 'Dhakni Chilli Powder', category: 'Spices', description: 'Dhakni chilli ground into a powder.' },
-  { id: 36, urdu: 'املی', roman: 'Imli', english: 'Tamarind', category: 'Spices', description: 'Tamarind (imli), used to add sourness to cooking.' },
-  { id: 37, urdu: 'رائی ثابت', roman: 'Rai Sabit', english: 'Whole Mustard Seeds', category: 'Spices', description: 'Mustard seeds (rai), sold whole.' },
-  { id: 38, urdu: 'رائی پاؤڈر', roman: 'Rai Powder', english: 'Mustard Powder', category: 'Spices', description: 'Mustard seeds ground into a powder.' },
-  { id: 39, urdu: 'میتھی دانہ', roman: 'Methi Dana', english: 'Fenugreek Seeds', category: 'Spices', description: 'Fenugreek seeds (methi dana), sold whole.' },
-  { id: 40, urdu: 'دہی بڑہ مصالحہ', roman: 'Dahi Bara Masala', english: 'Dahi Bhalla Masala', category: 'Spices', description: 'A ready masala for preparing dahi bara (dahi bhalla).' },
-  { id: 41, urdu: 'چاٹ مصالحہ', roman: 'Chaat Masala', english: 'Chaat Masala', category: 'Spices', description: 'A ready seasoning masala for chaat.' },
-  { id: 42, urdu: 'فنگر چپس مصالحہ', roman: 'Finger Chips Masala', english: 'Finger Chips (Fries) Masala', category: 'Spices', description: 'A ready masala for seasoning finger chips (fries).' },
-  { id: 43, urdu: 'اچار مصالحہ', roman: 'Achar Masala', english: 'Pickle Masala', category: 'Spices', description: 'A ready masala for making pickle (achar).' },
-  { id: 44, urdu: 'پکوڑہ مکس مصالحہ', roman: 'Pakora Mix Masala', english: 'Pakora Mix Masala', category: 'Spices', description: 'A ready masala mix for pakoras.' },
-  { id: 45, urdu: 'اسپیشل وائٹ قورمہ', roman: 'Special White Qorma', english: 'Special White Korma', category: 'Packet Masala', description: 'A ready masala for preparing special white korma.' },
-  { id: 46, urdu: 'چکن بروسٹ', roman: 'Chicken Broast', english: 'Chicken Broast (Masala)', category: 'Packet Masala', description: 'A ready masala for chicken broast.' },
-  { id: 47, urdu: 'کونا مسالہ', roman: 'Konna Masala', english: 'Konnaa Masala', category: 'Packet Masala', description: 'A ready masala sold under the name Konna Masala.' },
-  { id: 48, urdu: 'کلیجی مصالحہ', roman: 'Kaleji Masala', english: 'Liver Masala', category: 'Packet Masala', description: 'A ready masala for preparing liver (kaleji) dishes.' },
-  { id: 49, urdu: 'کوفتہ مصالحہ', roman: 'Kofta Masala', english: 'Meatball (Kofta) Masala', category: 'Packet Masala', description: 'A ready masala for preparing kofta (meatballs).' },
-  { id: 50, urdu: 'بریانی مصالحہ', roman: 'Biryani Masala', english: 'Biryani Masala', category: 'Packet Masala', description: 'A ready masala for preparing biryani.' },
-  { id: 51, urdu: 'پلاؤ بریانی مصالحہ', roman: 'Pulao Biryani Masala', english: 'Pulao Biryani Masala', category: 'Packet Masala', description: 'A ready masala for preparing pulao biryani.' },
-  { id: 52, urdu: 'قورمہ مصالحہ', roman: 'Qorma Masala', english: 'Korma Masala', category: 'Packet Masala', description: 'A ready masala for preparing korma.' },
-  { id: 53, urdu: 'نہاری مصالحہ', roman: 'Nihari Masala', english: 'Nihari Masala', category: 'Packet Masala', description: 'A ready masala for preparing nihari.' },
-  { id: 54, urdu: 'کڑاہی گوشت مصالحہ', roman: 'Karahi Gosht Masala', english: 'Karahi Meat Masala', category: 'Packet Masala', description: 'A ready masala for preparing karahi meat (gosht).' },
-  { id: 55, urdu: 'تکہ مصالحہ', roman: 'Tikka Masala', english: 'Tikka Masala', category: 'Packet Masala', description: 'A ready masala for preparing tikka.' },
-  { id: 56, urdu: 'سیخ کباب مصالحہ', roman: 'Seekh Kabab Masala', english: 'Seekh Kabab Masala', category: 'Packet Masala', description: 'A ready masala for preparing seekh kabab.' },
-  { id: 57, urdu: 'بہاری کباب مصالحہ', roman: 'Behari Kabab Masala', english: 'Behari Kabab Masala', category: 'Packet Masala', description: 'A ready masala for preparing behari kabab.' },
-  { id: 58, urdu: 'کچری قیمہ مصالحہ', roman: 'Kachri Qeema Masala', english: 'Kachri Minced Meat Masala', category: 'Packet Masala', description: 'A ready masala for preparing kachri qeema (minced meat with kachri).' },
-  { id: 59, urdu: 'پسندہ مصالحہ', roman: 'Pasanda Masala', english: 'Pasanda Masala', category: 'Packet Masala', description: 'A ready masala for preparing pasanda.' },
-  { id: 60, urdu: 'چکن تکہ مصالحہ', roman: 'Chicken Tikka Masala', english: 'Chicken Tikka Masala', category: 'Packet Masala', description: 'A ready masala for preparing chicken tikka.' },
-  { id: 61, urdu: 'مچھلی فرائی مصالحہ', roman: 'Machli Fry Masala', english: 'Fried Fish Masala', category: 'Packet Masala', description: 'A ready masala for preparing fried fish.' },
-  { id: 62, urdu: 'اچار گوشت مصالحہ', roman: 'Achar Gosht Masala', english: 'Pickled Meat (Achar Gosht) Masala', category: 'Packet Masala', description: 'A ready masala for preparing achar gosht (pickled-style meat).' },
-  { id: 63, urdu: 'پایا مصالحہ', roman: 'Paya Masala', english: 'Paya (Trotters) Masala', category: 'Packet Masala', description: 'A ready masala for preparing paya (trotters).' },
-  { id: 64, urdu: 'مرغی مصالحہ', roman: 'Murghi Masala', english: 'Chicken Masala', category: 'Packet Masala', description: 'A ready masala for preparing chicken (murghi).' },
-  { id: 65, urdu: 'حلیم مصالحہ', roman: 'Haleem Masala', english: 'Haleem Masala', category: 'Packet Masala', description: 'A ready masala for preparing haleem.' },
-  { id: 66, urdu: 'شامی کباب', roman: 'Shami Kabab', english: 'Shami Kabab (Masala)', category: 'Packet Masala', description: 'A ready masala for preparing shami kabab.' },
-  { id: 67, urdu: 'چپلی کباب', roman: 'Chapli Kabab', english: 'Chapli Kabab (Masala)', category: 'Packet Masala', description: 'A ready masala for preparing chapli kabab.' },
-  { id: 68, urdu: 'اسپیشل وائٹ کڑاہی', roman: 'Special White Karahi', english: 'Special White Karahi (Masala)', category: 'Packet Masala', description: 'A ready masala for preparing special white karahi.' },
-  { id: 69, urdu: 'سالن مصالحہ', roman: 'Salan Masala', english: 'Curry Masala', category: 'Packet Masala', description: 'A ready masala for preparing salan (curry).' },
-]
+import { useMemo, useState } from 'react'
+import { Search } from 'lucide-react'
+import PageHead from '../components/PageHead.jsx'
+import ProductCard from '../components/ProductCard.jsx'
+import { products, CATEGORIES } from '../data/products.js'
 
-export const getProduct = (id) => products.find((p) => p.id === Number(id))
-export const imageFor = (p) => `${import.meta.env.BASE_URL}products/${p.id}.jpg`
+export default function Products() {
+  const [q, setQ] = useState('')
+  const [cat, setCat] = useState('All')
+
+  const list = useMemo(() => {
+    const s = q.trim().toLowerCase()
+
+    return products.filter((p) => {
+      const categoryMatch =
+        cat === 'All' ||
+        (cat === 'Spices' && (
+          p.category === 'Spices' ||
+          p.category === 'Packet Masala'
+        )) ||
+        (cat === 'Packet Masala' && p.category === 'Packet Masala')
+
+      const searchMatch =
+        !s || [p.english, p.roman, p.urdu]
+          .some((t) => t.toLowerCase().includes(s))
+
+      return categoryMatch && searchMatch
+    })
+  }, [q, cat])
+
+  return (
+    <>
+      <PageHead title="Products">
+        Explore our complete collection of authentic spices and premium packet masalas.
+      </PageHead>
+
+      <section className="wrap section">
+        <div className="filters">
+          <label className="search">
+            <Search size={18} />
+            <input
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              placeholder="Search products"
+              aria-label="Search products"
+            />
+          </label>
+
+          <div className="chips" role="group" aria-label="Category">
+            {CATEGORIES.map((c) => (
+              <button
+                key={c}
+                className={`chip ${cat === c ? 'on' : ''}`}
+                onClick={() => setCat(c)}
+              >
+                {c}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <p className="muted">
+          {list.length} {list.length === 1 ? 'product' : 'products'}
+        </p>
+
+        {list.length ? (
+          <div className="grid">
+            {list.map((p) => (
+              <ProductCard
+                key={`${p.id}-${cat}`}
+                product={p}
+                imageType={
+                  cat === 'Spices' ? 'spice' :
+                  cat === 'Packet Masala' ? 'packet' :
+                  p.category === 'Packet Masala' ? 'packet' : 'spice'
+                }
+              />
+            ))}
+          </div>
+        ) : (
+          <p className="empty">
+            No products match “{q}”. Try a different spelling or clear the search.
+          </p>
+        )}
+      </section>
+    </>
+  )
+}
