@@ -1,8 +1,8 @@
 // All 69 products, in the exact order supplied. Descriptions are based only on the product names; edit `description` to add more.
 // Images: put files in /public/products/ named 1.jpg ... 69.jpg (matching `id`). These are illustrated visuals, not photographs.
-export const CATEGORIES = ['All', 'Spice Powder', 'Packet Masala']
+export const CATEGORIES = [ 'Masala', 'Packet Masala']
 
-export const products = [
+export const products = ['Masala']
   { id: 1, urdu: 'لال مرچ پوڈر', roman: 'Lal Mirch Powder', english: 'Red Chilli Powder', category: 'Spices', description: 'Ground red chilli, used to add heat and colour to dishes.' },
   { id: 2, urdu: 'لال مرچ ثابت', roman: 'Lal Mirch Sabit', english: 'Whole Red Chilli', category: 'Spices', description: 'Red chilli in its whole form, with the pods left intact.' },
   { id: 3, urdu: 'لال مرچ کٹر', roman: 'Lal Mirch Kutar', english: 'Crushed Red Chilli', category: 'Spices', description: 'Red chilli coarsely crushed into flakes rather than ground to a fine powder.' },
@@ -46,6 +46,7 @@ export const products = [
   { id: 41, urdu: 'چاٹ مصالحہ', roman: 'Chaat Masala', english: 'Chaat Masala', category: 'Spices', description: 'A ready seasoning masala for chaat.' },
   { id: 42, urdu: 'فنگر چپس مصالحہ', roman: 'Finger Chips Masala', english: 'Finger Chips (Fries) Masala', category: 'Spices', description: 'A ready masala for seasoning finger chips (fries).' },
   { id: 44, urdu: 'پکوڑہ مکس مصالحہ', roman: 'Pakora Mix Masala', english: 'Pakora Mix Masala', category: 'Spices', description: 'A ready masala mix for pakoras.' },
+export const products = ['Packet Masala']
   { id: 45, urdu: 'اسپیشل وائٹ قورمہ', roman: 'Special White Qorma', english: 'Special White Korma', category: 'Packet Masala', description: 'A ready masala for preparing special white korma.' },
   { id: 46, urdu: 'چکن بروسٹ', roman: 'Chicken Broast', english: 'Chicken Broast (Masala)', category: 'Packet Masala', description: 'A ready masala for chicken broast.' },
   { id: 47, urdu: 'کونا مسالہ', roman: 'Konna Masala', english: 'Konnaa Masala', category: 'Packet Masala', description: 'A ready masala sold under the name Konna Masala.' },
