@@ -1,6 +1,6 @@
 // All 69 products, in the exact order supplied. Descriptions are based only on the product names; edit `description` to add more.
 // Images: put files in /public/products/ named 1.jpg ... 69.jpg (matching `id`). These are illustrated visuals, not photographs.
-export const CATEGORIES = ['All', 'Packet Masala']
+export const CATEGORIES = ['All', 'Spice Powder', 'Packet Masala']
 
 export const products = [
   { id: 1, urdu: 'لال مرچ پوڈر', roman: 'Lal Mirch Powder', english: 'Red Chilli Powder', category: 'Spices', description: 'Ground red chilli, used to add heat and colour to dishes.' },
