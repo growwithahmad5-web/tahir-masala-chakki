@@ -133,3 +133,12 @@ input,textarea{font:inherit;padding:11px 12px;border:1px solid var(--line);borde
 .pimg-fallback.product-img--placeholder{width:100%;height:100%;min-height:180px;aspect-ratio:4/5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;color:#b91c1c;background:#fff;border:1px dashed #f3b4b4;border-radius:8px;padding:12px}
 .pimg-fallback.product-img--placeholder span{font-weight:700;font-size:1.1rem}
 .pimg-fallback.product-img--placeholder small{color:#6b7280;font-size:.82rem}
+
+/* premium continuous brand marquee */
+.brand-marquee{overflow:hidden;background:var(--red-d);color:#fff;padding:15px 0;border-top:1px solid rgba(255,255,255,.18);border-bottom:1px solid rgba(255,255,255,.18)}
+.brand-marquee-track{display:flex;width:max-content;animation:brand-marquee-scroll 32s linear infinite}
+.brand-marquee-group{display:flex;align-items:center;gap:30px;padding-right:30px;white-space:nowrap;font-size:.82rem;font-weight:700;letter-spacing:.16em}
+.brand-marquee-group i{font-style:normal;color:#f1c7a8;font-size:1rem}
+@keyframes brand-marquee-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.brand-marquee:hover .brand-marquee-track{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.brand-marquee-track{animation:none}}
