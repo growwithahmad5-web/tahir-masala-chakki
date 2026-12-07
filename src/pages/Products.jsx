@@ -1,3 +1,4 @@
+
 import { useMemo, useState } from 'react'
 import { Search } from 'lucide-react'
 import PageHead from '../components/PageHead.jsx'
@@ -7,25 +8,82 @@ import { products, CATEGORIES } from '../data/products.js'
 export default function Products() {
   const [q, setQ] = useState('')
   const [cat, setCat] = useState('All')
+
   const list = useMemo(() => {
     const s = q.trim().toLowerCase()
-    return products.filter((p) =>
-      (cat === 'All' || p.category === cat) &&
-      (!s || [p.english, p.roman, p.urdu].some((t) => t.toLowerCase().includes(s))))
+
+    return products.filter((p) => {
+      const isSpice = p.category === 'Spices'
+      const isPacket = p.category === 'Packet Masala'
+
+      const categoryMatch =
+        cat === 'All' ||
+        (cat === 'Spice Powder' && (isSpice || isPacket)) ||
+        (cat === 'Packet Masala' && isPacket)
+
+      const searchMatch =
+        !s || [p.english, p.roman, p.urdu]
+          .some((t) => t.toLowerCase().includes(s))
+
+      return categoryMatch && searchMatch
+    })
   }, [q, cat])
+
   return (
     <>
-      <PageHead title="Products">Browse all {products.length} products. Search in English, Roman Urdu or Urdu.</PageHead>
+      <PageHead title="Products">
+        Explore our complete collection of authentic spices and
+        premium packet masalas.
+      </PageHead>
+
       <section className="wrap section">
         <div className="filters">
-          <label className="search"><Search size={18} /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search products" aria-label="Search products" /></label>
+          <label className="search">
+            <Search size={18} />
+            <input
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              placeholder="Search products"
+              aria-label="Search products"
+            />
+          </label>
+
           <div className="chips" role="group" aria-label="Category">
-            {CATEGORIES.map((c) => <button key={c} className={`chip ${cat === c ? 'on' : ''}`} onClick={() => setCat(c)}>{c}</button>)}
+            {CATEGORIES.map((c) => (
+              <button
+                key={c}
+                className={`chip ${cat === c ? 'on' : ''}`}
+                onClick={() => setCat(c)}
+              >
+                {c}
+              </button>
+            ))}
           </div>
         </div>
-        <p className="muted">{list.length} {list.length === 1 ? 'product' : 'products'}</p>
-        {list.length ? <div className="grid">{list.map((p) => <ProductCard key={p.id} product={p} />)}</div>
-          : <p className="empty">No products match “{q}”. Try a different spelling or clear the search.</p>}
+
+        <p className="muted">
+          {list.length} {list.length === 1 ? 'product' : 'products'}
+        </p>
+
+        {list.length ? (
+          <div className="grid">
+            {list.map((p) => (
+              <ProductCard
+                key={`${p.id}-${cat}`}
+                product={p}
+                imageType={
+                  cat === 'Spice Powder' ? 'spice' :
+                  cat === 'Packet Masala' ? 'packet' :
+                  undefined
+                }
+              />
+            ))}
+          </div>
+        ) : (
+          <p className="empty">
+            No products match “{q}”. Try a different spelling or clear the search.
+          </p>
+        )}
       </section>
     </>
   )
