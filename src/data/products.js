@@ -14,16 +14,13 @@ export default function Products() {
 
     return products.filter((p) => {
       const categoryMatch =
-        cat === 'All' ||
-        (cat === 'Spices' && (
-          p.category === 'Spices' ||
-          p.category === 'Packet Masala'
-        )) ||
-        (cat === 'Packet Masala' && p.category === 'Packet Masala')
+        cat === 'All' || p.category === 'Packet Masala'
 
       const searchMatch =
-        !s || [p., p.roman, p.urdu]
-          .some((t) => t.toLowerCase().includes(s))
+        !s ||
+        [p.english, p.roman, p.urdu].some((t) =>
+          (t || '').toLowerCase().includes(s)
+        )
 
       return categoryMatch && searchMatch
     })
@@ -71,9 +68,7 @@ export default function Products() {
                 key={`${p.id}-${cat}`}
                 product={p}
                 imageType={
-                  cat === 
-                  cat === 'Packet Masala' ? 'packet' :
-                  p.category === 'Packet Masala' ? 'packet' : 
+                  p.category === 'Packet Masala' ? 'packet' : 'spice'
                 }
               />
             ))}
