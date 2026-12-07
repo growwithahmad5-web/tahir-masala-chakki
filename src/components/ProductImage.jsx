@@ -10,6 +10,11 @@ const directBowlImages = {
   10: 'https://spicefix.com/cdn/shop/files/Cuminpowderwhitebowl_2048x.jpg?v=1741710863',
   14: 'https://spicelinks.in/products/images/Garam-mashala-powder.png',
   15: 'https://spicefix.com/cdn/shop/files/Turmericpowderwhitebowl_300x300.jpg?v=1741711097',
+  31: 'https://www.santamauraspice.com/cdn/shop/files/image_7e0ef0a7-e256-45f1-847f-307d8107c67d.png?v=1773125334&width=1946',
+  32: 'https://www.santamauraspice.com/cdn/shop/files/image_d5bd9175-c307-4232-bccc-d78558736d48.png?v=1773125135&width=1100',
+  38: 'https://cdnimg.webstaurantstore.com/images/products/large/828774/3075080.jpg',
+  41: 'https://cocinista.b-cdn.net/download/bancorecursos/recetas/receta-chaat-masala.jpg',
+  42: 'https://www.santamauraspice.com/cdn/shop/files/curry-powder-featured-image.png?v=1774585052',
 }
 
 const openSpiceFiles = {
