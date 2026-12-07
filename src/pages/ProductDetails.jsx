@@ -20,7 +20,7 @@ export default function ProductDetails() {
     <>
       <section className="wrap section detail">
         <div>
-          <ProductImage product={product} large imageType="spice" />
+          <ProductImage product={product} large imageType={product.category === 'Packet Masala' ? 'packet' : 'spice'} />
         </div>
         <div>
           <Link to="/products" className="muted">← All products</Link>
@@ -48,7 +48,7 @@ export default function ProductDetails() {
       </section>
       <section className="wrap section">
         <h2>Related products</h2>
-        <div className="grid">{related.map((p) => <ProductCard key={p.id} product={p} imageType="spice" />)}</div>
+        <div className="grid">{related.map((p) => <ProductCard key={p.id} product={p} imageType={p.category === 'Packet Masala' ? 'packet' : 'spice'} />)}</div>
       </section>
     </>
   )
