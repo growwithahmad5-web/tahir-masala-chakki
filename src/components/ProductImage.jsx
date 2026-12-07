@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { imageFor } from '../data/products.js'
+import { productImageSrc } from '../data/productImages.js'
 
 // Ingredient photographs are attempted first for the Spice Powder view.
 // If an external photo or a packet-specific file is unavailable, use the
@@ -83,14 +84,18 @@ export default function ProductImage({ product, large, imageType }) {
     ? `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(openFile)}?width=960`
     : null
 
+  // Use Claude's slug-based real photo assets for products 1–44 only.
+  // Packet products (45–69) keep their existing image path and behavior unchanged.
+  const slugPhoto = product.id <= 44 ? productImageSrc(product.english) : undefined
+
   const preferredImage =
     imageType === 'packet'
       ? `/products/packets/${product.id}.jpg`
-      : imageType === 'spice' && isPowder && directBowlImages[product.id]
+      : slugPhoto || (imageType === 'spice' && isPowder && directBowlImages[product.id]
         ? directBowlImages[product.id]
         : imageType === 'spice' && isPowder && openImageUrl
           ? openImageUrl
-          : imageFor(product)
+          : imageFor(product))
 
   const imagePath = useLocalFallback ? imageFor(product) : preferredImage
 
