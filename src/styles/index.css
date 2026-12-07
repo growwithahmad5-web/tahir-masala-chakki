@@ -142,3 +142,15 @@ input,textarea{font:inherit;padding:11px 12px;border:1px solid var(--line);borde
 @keyframes brand-marquee-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .brand-marquee:hover .brand-marquee-track{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.brand-marquee-track{animation:none}}
+
+/* Smooth product detail page entrance */
+.detail>div:first-child{animation:product-image-enter .65s cubic-bezier(.2,.75,.25,1) both}
+.detail>div:last-child{animation:product-info-enter .55s .1s cubic-bezier(.2,.75,.25,1) both}
+.detail .pimg.large img{animation:product-image-settle .8s .12s ease-out both}
+.detail .btn{transition:transform .22s ease,box-shadow .22s ease,background .2s}
+.detail .btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(106,11,14,.16)}
+@keyframes product-image-enter{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes product-info-enter{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:translateX(0)}}
+@keyframes product-image-settle{from{transform:scale(1.06)}to{transform:scale(1)}}
+@media(max-width:860px){.detail>div:last-child{animation-name:product-image-enter}}
+@media(prefers-reduced-motion:reduce){.detail>div:first-child,.detail>div:last-child,.detail .pimg.large img{animation:none!important}}
