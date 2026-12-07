@@ -67,7 +67,7 @@ export default function Products() {
               <ProductCard
                 key={p.id}
                 product={p}
-                imageType={p.category === 'Packet Masala' ? 'packet' : undefined}
+                imageType={cat === 'Packet Masala' ? 'packet' : 'spice'}
               />
             ))}
           </div>
