@@ -6,17 +6,13 @@ import { products, CATEGORIES } from '../data/products.js'
 
 export default function Products() {
   const [q, setQ] = useState('')
-  const [cat, setCat] = useState('All')
+  const [cat, setCat] = useState('Masala')
 
   const list = useMemo(() => {
     const s = q.trim().toLowerCase()
 
     return products.filter((p) => {
-      // Spice Powder includes the full spice range, including packet masalas.
-      const categoryMatch =
-        cat === 'All' ||
-        cat === 'Spice Powder' ||
-        (cat === 'Packet Masala' && p.category === 'Packet Masala')
+      const categoryMatch = p.category === cat
 
       const searchMatch =
         !s || [p.english, p.roman, p.urdu]
