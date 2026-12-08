@@ -72,6 +72,7 @@ export const products = [
   { id: 67, urdu: 'چپلی کباب', roman: 'Chapli Kabab', english: 'Chapli Kabab (Masala)', category: 'Packet Masala', description: 'A ready masala for preparing chapli kabab.' },
   { id: 68, urdu: 'اسپیشل وائٹ کڑاہی', roman: 'Special White Karahi', english: 'Special White Karahi (Masala)', category: 'Packet Masala', description: 'A ready masala for preparing special white karahi.' },
   { id: 69, urdu: 'سالن مصالحہ', roman: 'Salan Masala', english: 'Curry Masala', category: 'Packet Masala', description: 'A ready masala for preparing salan (curry).' },
+  { id: 70, urdu: 'ملائی بوٹی مصالحہ', roman: 'Malai Boti Masala', english: 'Malai Boti Masala', category: 'Packet Masala', description: 'A ready masala for preparing malai boti.' },
 ]
 
 export const getProduct = (id) => products.find((p) => p.id === Number(id))
