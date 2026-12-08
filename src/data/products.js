@@ -57,7 +57,7 @@ export const products = [
   { id: 52, urdu: 'قورمہ مصالحہ', roman: 'Qorma Masala', english: 'Korma Masala', category: 'Packet Masala', description: 'A ready masala for preparing korma.' },
   { id: 53, urdu: 'نہاری مصالحہ', roman: 'Nihari Masala', english: 'Nihari Masala', category: 'Packet Masala', description: 'A ready masala for preparing nihari.' },
   { id: 54, urdu: 'کڑاہی گوشت مصالحہ', roman: 'Karahi Gosht Masala', english: 'Karahi Meat Masala', category: 'Packet Masala', description: 'A ready masala for preparing karahi meat (gosht).' },
-  { id: 55, urdu: 'تکہ مصالحہ', roman: 'Tikka Masala', english: 'Tikka Masala', category: 'Packet Masala', description: 'A ready masala for preparing tikka.' },
+  { id: 55, urdu: 'چکن تندوری مصالحہ', roman: 'Chicken Tandoori Masala', english: 'Chicken Tandoori Masala', category: 'Packet Masala', description: 'A ready masala for preparing chicken tandoori.' },
   { id: 56, urdu: 'سیخ کباب مصالحہ', roman: 'Seekh Kabab Masala', english: 'Seekh Kabab Masala', category: 'Packet Masala', description: 'A ready masala for preparing seekh kabab.' },
   { id: 57, urdu: 'بہاری کباب مصالحہ', roman: 'Behari Kabab Masala', english: 'Behari Kabab Masala', category: 'Packet Masala', description: 'A ready masala for preparing behari kabab.' },
   { id: 58, urdu: 'کچری قیمہ مصالحہ', roman: 'Kachri Qeema Masala', english: 'Kachri Minced Meat Masala', category: 'Packet Masala', description: 'A ready masala for preparing kachri qeema (minced meat with kachri).' },
