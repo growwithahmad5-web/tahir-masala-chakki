@@ -4,6 +4,7 @@ import { Plus, Minus, ShoppingBag } from 'lucide-react'
 import ProductImage from '../components/ProductImage.jsx'
 import ProductCard from '../components/ProductCard.jsx'
 import { getProduct, products } from '../data/products.js'
+import { packetRecipes } from '../data/packetRecipes.js'
 import { useCart } from '../context/CartContext.jsx'
 
 export default function ProductDetails() {
@@ -46,6 +47,20 @@ export default function ProductDetails() {
           </div>
         </div>
       </section>
+      {product.category === 'Packet Masala' && packetRecipes[product.id] && (
+        <section className="wrap section">
+          <div style={{ background: '#fffaf7', border: '1px solid #ead8d1', borderRadius: 18, padding: 'clamp(18px, 3vw, 30px)' }}>
+            <p className="muted small" style={{ letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 8 }}>Tahir Masala Kitchen</p>
+            <h2 style={{ marginTop: 0 }}>Recipe: {packetRecipes[product.id].title}</h2>
+            <p>{packetRecipes[product.id].intro}</p>
+            <h3>Ingredients</h3>
+            <p>{packetRecipes[product.id].ingredients}</p>
+            <h3>How to make</h3>
+            <p>{packetRecipes[product.id].method}</p>
+            <p className="muted small" style={{ marginBottom: 0 }}>Tip: Adjust salt, water and spice level to taste. Follow the packet directions where they differ.</p>
+          </div>
+        </section>
+      )}
       <section className="wrap section">
         <h2>Related products</h2>
         <div className="grid">{related.map((p) => <ProductCard key={p.id} product={p} imageType={p.category === 'Packet Masala' ? 'packet' : 'spice'} />)}</div>
