@@ -5,7 +5,7 @@ import { products } from '../data/products.js'
 import { waLink } from '../config.js'
 import { CONTENT } from '../content.js'
 
-const featured = [1, 8, 10, 14, 41, 50, 53, 54].map((id) => products.find((p) => p.id === id))
+const featured = [1, 8, 10, 14, 48, 50, 53, 54].map((id) => products.find((p) => p.id === id))
 const mosaic = products.filter((p) => p.category === 'Masala').slice(0, 24)
 
 const orderMessage = 'Assalam o Alaikum, I would like to order from Tahir Masala.'
