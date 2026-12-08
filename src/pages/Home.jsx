@@ -24,9 +24,9 @@ export default function Home() {
               <div className="hero-logo">
                 <img src={`${import.meta.env.BASE_URL}logo.png`} alt="Tahir Masala logo" />
               </div>
-              <h1>Spices and masalas, from Karachi.</h1>
+              <h1>Tahir Masala — A Trusted Name for Pure Quality &amp; Authentic Flavour.</h1>
             </div>
-            <p>Whole and ground spices and ready masalas, in {products.length} products. Choose what you need and send your order on WhatsApp.</p>
+            <p>Bringing you the rich taste of authentic Delhi-style recipes. Explore our collection of {products.length} whole spices, ground spices and ready masalas.</p>
             <div className="row">
               <Link className="btn btn-light" to="/products">Shop Now</Link>
               <a className="btn btn-outline" href={waLink()} target="_blank" rel="noreferrer">
