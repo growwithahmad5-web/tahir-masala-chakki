@@ -242,3 +242,20 @@ input,textarea{font:inherit;padding:11px 12px;border:1px solid var(--line);borde
 @keyframes fullSlidePrev{from{opacity:0;transform:translateX(-105%) perspective(700px) rotateY(22deg) scale(.88)}65%{opacity:1;transform:translateX(3%) perspective(700px) rotateY(-3deg) scale(1.015)}to{opacity:1;transform:translateX(0) perspective(700px) rotateY(0) scale(1)}}
 @media(max-width:600px){.name-slider{min-height:225px;gap:7px}.visual-slide{min-height:210px}.visual-slide .pimg{height:165px;width:100%}.visual-slide>span{font-size:1.08rem}.name-slider .packet-arrow{width:36px;height:36px}}
 @media(prefers-reduced-motion:reduce){.visual-slide.slide-next,.visual-slide.slide-prev{animation:none}}
+
+
+/* Half-page image welcome popup */
+.welcome-overlay{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:20px;background:rgba(20,10,8,.58);backdrop-filter:blur(4px);animation:welcomeFade .3s ease both}
+.welcome-pop{position:relative;width:min(620px,92vw);height:min(430px,78vh);min-height:320px;overflow:hidden;border-radius:18px;background:#fff;box-shadow:0 24px 80px rgba(0,0,0,.3);animation:welcomeZoom .45s cubic-bezier(.2,.8,.2,1) both}
+.welcome-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.welcome-pop:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(52,5,8,.82),rgba(52,5,8,.3) 68%,rgba(52,5,8,.08))}
+.welcome-close{position:absolute;z-index:3;right:13px;top:13px;width:36px;height:36px;border:1px solid rgba(255,255,255,.65);border-radius:50%;background:rgba(255,255,255,.92);color:#8b1014;display:grid;place-items:center;cursor:pointer}
+.welcome-content{position:absolute;z-index:2;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(24px,6vw,54px);color:#fff;text-align:left}
+.welcome-content span{font-size:.78rem;font-weight:700;letter-spacing:.22em}
+.welcome-content strong{margin-top:8px;font:700 clamp(2rem,6vw,3.5rem) 'Fraunces',Georgia,serif;letter-spacing:.035em;line-height:1.08}
+.welcome-content p{margin:12px 0 22px;font-size:1rem;letter-spacing:.04em}
+.welcome-content .btn{color:#8b1014!important;border:0}
+@keyframes welcomeFade{from{opacity:0}to{opacity:1}}
+@keyframes welcomeZoom{from{opacity:0;transform:scale(.92) translateY(12px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@media(max-width:480px){.welcome-pop{width:94vw;height:55vh;min-height:300px;border-radius:14px}.welcome-content strong{font-size:2rem}.welcome-content p{font-size:.88rem}}
+@media(prefers-reduced-motion:reduce){.welcome-overlay,.welcome-pop{animation:none}}
