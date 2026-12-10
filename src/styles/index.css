@@ -176,3 +176,17 @@ input,textarea{font:inherit;padding:11px 12px;border:1px solid var(--line);borde
 .packet-count{text-align:center;color:var(--muted);font-size:.88rem;margin:14px 0 0}
 @keyframes packetIn{from{opacity:.45;transform:translateX(12px)}to{opacity:1;transform:translateX(0)}}
 @media(max-width:480px){.packet-slider{gap:8px}.packet-arrow{width:38px;height:38px}.packet-slide{width:calc(100% - 92px)}}
+
+/* Compact homepage product sliders */
+.compact-slider{gap:14px;max-width:540px}
+.compact-slide{width:min(100%,230px)}
+.compact-slide .card{border-radius:9px}
+.compact-slide .pimg{aspect-ratio:1/1;max-height:180px}
+.compact-slide .card-body{padding:9px 11px 11px}
+.compact-slide .card-body h3{font-size:.95rem}
+.compact-slide .card-body .urdu{font-size:.86rem;margin-bottom:5px}
+.compact-slide .card-actions{gap:6px}
+.compact-slide .card-actions .btn{font-size:.72rem;padding:7px 5px}
+.compact-slider .packet-arrow{width:38px;height:38px}
+.packet-featured{padding-top:30px;padding-bottom:30px}
+@media(max-width:480px){.compact-slider{gap:7px}.compact-slide{width:min(100%,210px)}.compact-slide .pimg{max-height:155px}.compact-slider .packet-arrow{width:32px;height:32px}}
