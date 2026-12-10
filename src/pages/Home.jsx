@@ -7,6 +7,7 @@ import { waLink } from '../config.js'
 import { CONTENT } from '../content.js'
 
 const packetMasalas = products.filter((p) => p.category === 'Packet Masala')
+const looseMasalas = products.filter((p) => p.category === 'Masala')
 const mosaic = products.filter((p) => p.category === 'Masala').slice(0, 24)
 
 const orderMessage = 'Assalam o Alaikum, I would like to order from Tahir Masala.'
@@ -17,7 +18,9 @@ const whatsappNumbers = [
 
 export default function Home() {
   const [packetIndex, setPacketIndex] = useState(0)
+  const [masalaIndex, setMasalaIndex] = useState(0)
   const activePacket = packetMasalas[packetIndex]
+  const activeMasala = looseMasalas[masalaIndex]
 
   return (
     <>
@@ -73,15 +76,30 @@ export default function Home() {
 
       <section className="section wrap packet-featured">
         <div className="sec-head">
+          <h2>Our Masalas</h2>
+          <Link to="/products">See all masalas</Link>
+        </div>
+        <div className="packet-slider compact-slider">
+          <button className="packet-arrow" aria-label="Previous masala" onClick={() => setMasalaIndex((i) => (i - 1 + looseMasalas.length) % looseMasalas.length)}><ChevronLeft size={20} /></button>
+          <div className="packet-slide compact-slide" key={activeMasala.id}>
+            <ProductCard product={activeMasala} />
+          </div>
+          <button className="packet-arrow" aria-label="Next masala" onClick={() => setMasalaIndex((i) => (i + 1) % looseMasalas.length)}><ChevronRight size={20} /></button>
+        </div>
+        <p className="packet-count">{masalaIndex + 1} / {looseMasalas.length}</p>
+      </section>
+
+      <section className="section wrap packet-featured">
+        <div className="sec-head">
           <h2>Our Packet Masalas</h2>
           <Link to="/products">See all packet masalas</Link>
         </div>
-        <div className="packet-slider">
-          <button className="packet-arrow" aria-label="Previous packet masala" onClick={() => setPacketIndex((i) => (i - 1 + packetMasalas.length) % packetMasalas.length)}><ChevronLeft size={24} /></button>
-          <div className="packet-slide" key={activePacket.id}>
+        <div className="packet-slider compact-slider">
+          <button className="packet-arrow" aria-label="Previous packet masala" onClick={() => setPacketIndex((i) => (i - 1 + packetMasalas.length) % packetMasalas.length)}><ChevronLeft size={20} /></button>
+          <div className="packet-slide compact-slide" key={activePacket.id}>
             <ProductCard product={activePacket} />
           </div>
-          <button className="packet-arrow" aria-label="Next packet masala" onClick={() => setPacketIndex((i) => (i + 1) % packetMasalas.length)}><ChevronRight size={24} /></button>
+          <button className="packet-arrow" aria-label="Next packet masala" onClick={() => setPacketIndex((i) => (i + 1) % packetMasalas.length)}><ChevronRight size={20} /></button>
         </div>
         <p className="packet-count">{packetIndex + 1} / {packetMasalas.length}</p>
       </section>
