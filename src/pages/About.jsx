@@ -18,6 +18,10 @@ export default function About() {
             to preserve their natural aroma, flavour, and quality.
           </p>
           <h2>Mission</h2>
+          <p>
+            Our goal is to deliver our customers pure, authentic Delhi-style
+            flavour and make your everyday food delicious and flavourful.
+          </p>
           <div className="about-imgs">{[1, 13, 41, 50].map((id) => <ProductImage key={id} product={products.find((p) => p.id === id)} />)}</div>
           <p className="muted small">Illustrated product visuals.</p>
         </section>
