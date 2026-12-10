@@ -1,11 +1,12 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { MessageCircle, MapPin, ListChecks, Store } from 'lucide-react'
+import { MessageCircle, MapPin, ListChecks, Store, ChevronLeft, ChevronRight } from 'lucide-react'
 import ProductCard from '../components/ProductCard.jsx'
 import { products } from '../data/products.js'
 import { waLink } from '../config.js'
 import { CONTENT } from '../content.js'
 
-const featured = [1, 8, 10, 14, 48, 50, 53, 54].map((id) => products.find((p) => p.id === id))
+const packetMasalas = products.filter((p) => p.category === 'Packet Masala')
 const mosaic = products.filter((p) => p.category === 'Masala').slice(0, 24)
 
 const orderMessage = 'Assalam o Alaikum, I would like to order from Tahir Masala.'
@@ -15,8 +16,21 @@ const whatsappNumbers = [
 ]
 
 export default function Home() {
+  const [packetIndex, setPacketIndex] = useState(0)
+  const activePacket = packetMasalas[packetIndex]
+
   return (
     <>
+      <section className="brand-marquee top-marquee" aria-label="Pure spices, authentic flavour, premium quality">
+        <div className="brand-marquee-track">
+          {[0, 1].map((copy) => (
+            <div className="brand-marquee-group" key={copy} aria-hidden={copy === 1 ? 'true' : undefined}>
+              <span>PURE SPICES</span><i>✦</i><span>AUTHENTIC FLAVOUR</span><i>✦</i><span>PREMIUM QUALITY</span><i>✦</i><span>TAHIR MASALA CHAKKI</span><i>✦</i>
+            </div>
+          ))}
+        </div>
+      </section>
+
       <section className="hero">
         <div className="wrap hero-in">
           <div>
@@ -57,14 +71,19 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section wrap">
+      <section className="section wrap packet-featured">
         <div className="sec-head">
-          <h2>Featured products</h2>
-          <Link to="/products">See all {products.length} products</Link>
+          <h2>Our Packet Masalas</h2>
+          <Link to="/products">See all packet masalas</Link>
         </div>
-        <div className="grid">
-          {featured.map((p) => <ProductCard key={p.id} product={p} />)}
+        <div className="packet-slider">
+          <button className="packet-arrow" aria-label="Previous packet masala" onClick={() => setPacketIndex((i) => (i - 1 + packetMasalas.length) % packetMasalas.length)}><ChevronLeft size={24} /></button>
+          <div className="packet-slide" key={activePacket.id}>
+            <ProductCard product={activePacket} />
+          </div>
+          <button className="packet-arrow" aria-label="Next packet masala" onClick={() => setPacketIndex((i) => (i + 1) % packetMasalas.length)}><ChevronRight size={24} /></button>
         </div>
+        <p className="packet-count">{packetIndex + 1} / {packetMasalas.length}</p>
       </section>
 
       <section className="section soft">
