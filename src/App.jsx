@@ -19,10 +19,17 @@ export default function App() {
       <ScrollToTop />
       <Header />
       {showWelcome && (
-        <div className="welcome-pop" role="status" aria-label="Welcome to Tahir Masala">
-          <button className="welcome-close" type="button" aria-label="Close welcome message" onClick={() => setShowWelcome(false)}><X size={17} /></button>
-          <span>Welcome to</span>
-          <strong>TAHIR MASALA</strong>
+        <div className="welcome-overlay" role="dialog" aria-modal="true" aria-label="Welcome to Tahir Masala">
+          <div className="welcome-pop">
+            <button className="welcome-close" type="button" aria-label="Close welcome message" onClick={() => setShowWelcome(false)}><X size={20} /></button>
+            <img className="welcome-image" src={`${import.meta.env.BASE_URL}Gemini_Generated_Image_2fyvfq2fyvfq2fyv.jpg`} alt="Tahir Masala shop" />
+            <div className="welcome-content">
+              <span>WELCOME TO</span>
+              <strong>TAHIR MASALA</strong>
+              <p>Pure Spices. Authentic Flavour.</p>
+              <Link className="btn btn-light" to="/products" onClick={() => setShowWelcome(false)}>Explore Products</Link>
+            </div>
+          </div>
         </div>
       )}
       <main>
