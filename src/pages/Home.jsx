@@ -19,6 +19,16 @@ const whatsappNumbers = [
 export default function Home() {
   const [packetIndex, setPacketIndex] = useState(0)
   const [masalaIndex, setMasalaIndex] = useState(0)
+  const [packetDirection, setPacketDirection] = useState('next')
+  const [masalaDirection, setMasalaDirection] = useState('next')
+  const moveMasala = (direction) => {
+    setMasalaDirection(direction)
+    setMasalaIndex((i) => (i + (direction === 'next' ? 1 : -1) + looseMasalas.length) % looseMasalas.length)
+  }
+  const movePacket = (direction) => {
+    setPacketDirection(direction)
+    setPacketIndex((i) => (i + (direction === 'next' ? 1 : -1) + packetMasalas.length) % packetMasalas.length)
+  }
   const activePacket = packetMasalas[packetIndex]
   const activeMasala = looseMasalas[masalaIndex]
 
@@ -80,9 +90,9 @@ export default function Home() {
           <Link to="/products">See all masalas</Link>
         </div>
         <div className="name-slider">
-          <button className="packet-arrow" aria-label="Previous masala" onClick={() => setMasalaIndex((i) => (i - 1 + looseMasalas.length) % looseMasalas.length)}><ChevronLeft size={23} /></button>
-          <Link className="visual-slide" to={`/products/${activeMasala.id}`} key={activeMasala.id}><ProductImage product={activeMasala} /><span>{activeMasala.english}</span></Link>
-          <button className="packet-arrow" aria-label="Next masala" onClick={() => setMasalaIndex((i) => (i + 1) % looseMasalas.length)}><ChevronRight size={23} /></button>
+          <button className="packet-arrow" aria-label="Previous masala" onClick={() => moveMasala('prev')}><ChevronLeft size={23} /></button>
+          <Link className={`visual-slide slide-${masalaDirection}`} to={`/products/${activeMasala.id}`} key={activeMasala.id}><ProductImage product={activeMasala} /><span>{activeMasala.english}</span></Link>
+          <button className="packet-arrow" aria-label="Next masala" onClick={() => moveMasala('next')}><ChevronRight size={23} /></button>
         </div>
       </section>
 
@@ -92,9 +102,9 @@ export default function Home() {
           <Link to="/products">See all packet masalas</Link>
         </div>
         <div className="name-slider">
-          <button className="packet-arrow" aria-label="Previous packet masala" onClick={() => setPacketIndex((i) => (i - 1 + packetMasalas.length) % packetMasalas.length)}><ChevronLeft size={23} /></button>
-          <Link className="visual-slide" to={`/products/${activePacket.id}`} key={activePacket.id}><ProductImage product={activePacket} imageType="packet" /><span>{activePacket.english}</span></Link>
-          <button className="packet-arrow" aria-label="Next packet masala" onClick={() => setPacketIndex((i) => (i + 1) % packetMasalas.length)}><ChevronRight size={23} /></button>
+          <button className="packet-arrow" aria-label="Previous packet masala" onClick={() => movePacket('prev')}><ChevronLeft size={23} /></button>
+          <Link className={`visual-slide slide-${packetDirection}`} to={`/products/${activePacket.id}`} key={activePacket.id}><ProductImage product={activePacket} imageType="packet" /><span>{activePacket.english}</span></Link>
+          <button className="packet-arrow" aria-label="Next packet masala" onClick={() => movePacket('next')}><ChevronRight size={23} /></button>
         </div>
       </section>
 
