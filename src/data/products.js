@@ -50,7 +50,7 @@ export const products = [
   { id: 45, urdu: 'اسپیشل وائٹ قورمہ', roman: 'Special White Qorma', english: 'Special White Korma', category: 'Packet Masala', description: 'A ready masala for preparing special white korma.' },
   { id: 46, urdu: 'چکن بروسٹ', roman: 'Chicken Broast', english: 'Chicken Broast (Masala)', category: 'Packet Masala', description: 'A ready masala for chicken broast.' },
   { id: 47, urdu: 'کونا مسالہ', roman: 'Konna Masala', english: 'Konnaa Masala', category: 'Packet Masala', description: 'A ready masala sold under the name Konna Masala.' },
-  { id: 48, urdu: 'کلیجی مصالحہ', roman: 'Kaleji Masala', english: 'Liver Masala', category: 'Packet Masala', description: 'A ready masala for preparing liver (kaleji) dishes.' },
+  { id: 48, urdu: 'کلیجی مصالحہ', roman: 'Kaleji Masala', english: 'Kaleji Masala', category: 'Packet Masala', description: 'A ready masala for preparing liver (kaleji) dishes.' },
   { id: 49, urdu: 'کوفتہ مصالحہ', roman: 'Kofta Masala', english: 'Meatball (Kofta) Masala', category: 'Packet Masala', description: 'A ready masala for preparing kofta (meatballs).' },
   { id: 50, urdu: 'بریانی مصالحہ', roman: 'Biryani Masala', english: 'Biryani Masala', category: 'Packet Masala', description: 'A ready masala for preparing biryani.' },
   { id: 51, urdu: 'پلاؤ بریانی مصالحہ', roman: 'Pulao Biryani Masala', english: 'Pulao Biryani Masala', category: 'Packet Masala', description: 'A ready masala for preparing pulao biryani.' },
