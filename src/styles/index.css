@@ -274,3 +274,8 @@ input,textarea{font:inherit;padding:11px 12px;border:1px solid var(--line);borde
 .welcome-close{background:#fff;color:#8b1014;border:0}
 .welcome-close:hover{background:#f5e9e9}
 @media(max-width:480px){.welcome-pop{height:58vh;min-height:340px}.welcome-content{padding:34px 25px}.welcome-content p{font-size:.9rem;line-height:1.55}.welcome-content small{font-size:.54rem;letter-spacing:.1em}}
+
+/* Force welcome dialog to stay exactly centered in viewport */
+.welcome-overlay{position:fixed!important;inset:0!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:20px!important}
+.welcome-overlay .welcome-pop{position:relative!important;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;margin:0!important;transform:none!important;flex:none!important;width:min(620px,92vw)!important;height:min(430px,78vh)!important}
+@media(max-width:480px){.welcome-overlay .welcome-pop{width:94vw!important;height:58vh!important}}
