@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { MessageCircle, MapPin, ListChecks, Store, ChevronLeft, ChevronRight } from 'lucide-react'
-import ProductCard from '../components/ProductCard.jsx'
 import { products } from '../data/products.js'
 import { waLink } from '../config.js'
 import { CONTENT } from '../content.js'
@@ -74,34 +73,28 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section wrap packet-featured">
+      <section className="section wrap packet-featured name-slider-section">
         <div className="sec-head">
           <h2>Our Masalas</h2>
           <Link to="/products">See all masalas</Link>
         </div>
-        <div className="packet-slider compact-slider">
-          <button className="packet-arrow" aria-label="Previous masala" onClick={() => setMasalaIndex((i) => (i - 1 + looseMasalas.length) % looseMasalas.length)}><ChevronLeft size={20} /></button>
-          <div className="packet-slide compact-slide" key={activeMasala.id}>
-            <ProductCard product={activeMasala} />
-          </div>
-          <button className="packet-arrow" aria-label="Next masala" onClick={() => setMasalaIndex((i) => (i + 1) % looseMasalas.length)}><ChevronRight size={20} /></button>
+        <div className="name-slider">
+          <button className="packet-arrow" aria-label="Previous masala" onClick={() => setMasalaIndex((i) => (i - 1 + looseMasalas.length) % looseMasalas.length)}><ChevronLeft size={23} /></button>
+          <Link className="name-slide" to={`/products/${activeMasala.id}`} key={activeMasala.id}>{activeMasala.english}</Link>
+          <button className="packet-arrow" aria-label="Next masala" onClick={() => setMasalaIndex((i) => (i + 1) % looseMasalas.length)}><ChevronRight size={23} /></button>
         </div>
-        <p className="packet-count">{masalaIndex + 1} / {looseMasalas.length}</p>
       </section>
 
-      <section className="section wrap packet-featured">
+      <section className="section wrap packet-featured name-slider-section">
         <div className="sec-head">
           <h2>Our Packet Masalas</h2>
           <Link to="/products">See all packet masalas</Link>
         </div>
-        <div className="packet-slider compact-slider">
-          <button className="packet-arrow" aria-label="Previous packet masala" onClick={() => setPacketIndex((i) => (i - 1 + packetMasalas.length) % packetMasalas.length)}><ChevronLeft size={20} /></button>
-          <div className="packet-slide compact-slide" key={activePacket.id}>
-            <ProductCard product={activePacket} />
-          </div>
-          <button className="packet-arrow" aria-label="Next packet masala" onClick={() => setPacketIndex((i) => (i + 1) % packetMasalas.length)}><ChevronRight size={20} /></button>
+        <div className="name-slider">
+          <button className="packet-arrow" aria-label="Previous packet masala" onClick={() => setPacketIndex((i) => (i - 1 + packetMasalas.length) % packetMasalas.length)}><ChevronLeft size={23} /></button>
+          <Link className="name-slide" to={`/products/${activePacket.id}`} key={activePacket.id}>{activePacket.english}</Link>
+          <button className="packet-arrow" aria-label="Next packet masala" onClick={() => setPacketIndex((i) => (i + 1) % packetMasalas.length)}><ChevronRight size={23} /></button>
         </div>
-        <p className="packet-count">{packetIndex + 1} / {packetMasalas.length}</p>
       </section>
 
       <section className="section soft">
