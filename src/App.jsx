@@ -1,4 +1,6 @@
+import { useState } from 'react'
 import { Routes, Route, Link } from 'react-router-dom'
+import { X } from 'lucide-react'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
 import ScrollToTop from './components/ScrollToTop.jsx'
@@ -10,10 +12,19 @@ import Contact from './pages/Contact.jsx'
 import Cart from './pages/Cart.jsx'
 
 export default function App() {
+  const [showWelcome, setShowWelcome] = useState(true)
+
   return (
     <>
       <ScrollToTop />
       <Header />
+      {showWelcome && (
+        <div className="welcome-pop" role="status" aria-label="Welcome to Tahir Masala">
+          <button className="welcome-close" type="button" aria-label="Close welcome message" onClick={() => setShowWelcome(false)}><X size={17} /></button>
+          <span>Welcome to</span>
+          <strong>TAHIR MASALA</strong>
+        </div>
+      )}
       <main>
         <Routes>
           <Route path="/" element={<Home />} />
