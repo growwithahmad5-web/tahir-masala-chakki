@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { MessageCircle, MapPin, ListChecks, Store, ChevronLeft, ChevronRight } from 'lucide-react'
 import { products } from '../data/products.js'
+import ProductImage from '../components/ProductImage.jsx'
 import { waLink } from '../config.js'
 import { CONTENT } from '../content.js'
 
@@ -80,7 +81,7 @@ export default function Home() {
         </div>
         <div className="name-slider">
           <button className="packet-arrow" aria-label="Previous masala" onClick={() => setMasalaIndex((i) => (i - 1 + looseMasalas.length) % looseMasalas.length)}><ChevronLeft size={23} /></button>
-          <Link className="name-slide" to={`/products/${activeMasala.id}`} key={activeMasala.id}>{activeMasala.english}</Link>
+          <Link className="visual-slide" to={`/products/${activeMasala.id}`} key={activeMasala.id}><ProductImage product={activeMasala} /><span>{activeMasala.english}</span></Link>
           <button className="packet-arrow" aria-label="Next masala" onClick={() => setMasalaIndex((i) => (i + 1) % looseMasalas.length)}><ChevronRight size={23} /></button>
         </div>
       </section>
@@ -92,7 +93,7 @@ export default function Home() {
         </div>
         <div className="name-slider">
           <button className="packet-arrow" aria-label="Previous packet masala" onClick={() => setPacketIndex((i) => (i - 1 + packetMasalas.length) % packetMasalas.length)}><ChevronLeft size={23} /></button>
-          <Link className="name-slide" to={`/products/${activePacket.id}`} key={activePacket.id}>{activePacket.english}</Link>
+          <Link className="visual-slide" to={`/products/${activePacket.id}`} key={activePacket.id}><ProductImage product={activePacket} imageType="packet" /><span>{activePacket.english}</span></Link>
           <button className="packet-arrow" aria-label="Next packet masala" onClick={() => setPacketIndex((i) => (i + 1) % packetMasalas.length)}><ChevronRight size={23} /></button>
         </div>
       </section>
