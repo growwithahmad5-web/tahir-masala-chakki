@@ -1,14 +1,15 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { MessageCircle, MapPin, ListChecks, Store, ChevronLeft, ChevronRight } from 'lucide-react'
 import { products } from '../data/products.js'
-import ProductImage from '../components/ProductImage.jsx'
+import ProductCard from '../components/ProductCard.jsx'
 import { waLink } from '../config.js'
 import { CONTENT } from '../content.js'
 
 const packetMasalas = products.filter((p) => p.category === 'Packet Masala')
 const looseMasalas = products.filter((p) => p.category === 'Masala')
 const mosaic = products.filter((p) => p.category === 'Masala').slice(0, 24)
+const featuredMasalas = looseMasalas.slice(0, 4)
+const featuredPackets = packetMasalas.slice(0, 4)
 
 const orderMessage = 'Assalam o Alaikum, I would like to order from Tahir Masala.'
 const whatsappNumbers = [
@@ -17,20 +18,7 @@ const whatsappNumbers = [
 ]
 
 export default function Home() {
-  const [packetIndex, setPacketIndex] = useState(0)
-  const [masalaIndex, setMasalaIndex] = useState(0)
-  const [packetDirection, setPacketDirection] = useState('next')
-  const [masalaDirection, setMasalaDirection] = useState('next')
-  const moveMasala = (direction) => {
-    setMasalaDirection(direction)
-    setMasalaIndex((i) => (i + (direction === 'next' ? 1 : -1) + looseMasalas.length) % looseMasalas.length)
-  }
-  const movePacket = (direction) => {
-    setPacketDirection(direction)
-    setPacketIndex((i) => (i + (direction === 'next' ? 1 : -1) + packetMasalas.length) % packetMasalas.length)
-  }
-  const activePacket = packetMasalas[packetIndex]
-  const activeMasala = looseMasalas[masalaIndex]
+  
 
   return (
     <>
@@ -84,27 +72,27 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section wrap packet-featured name-slider-section">
+      <section className="section wrap packet-featured">
         <div className="sec-head">
           <h2>Our Masalas</h2>
           <Link to="/products">See all masalas</Link>
         </div>
-        <div className="name-slider">
-          <button className="packet-arrow" aria-label="Previous masala" onClick={() => moveMasala('prev')}><ChevronLeft size={23} /></button>
-          <Link className={`visual-slide slide-${masalaDirection}`} to={`/products/${activeMasala.id}`} key={activeMasala.id}><ProductImage product={activeMasala} /><span>{activeMasala.english}</span></Link>
-          <button className="packet-arrow" aria-label="Next masala" onClick={() => moveMasala('next')}><ChevronRight size={23} /></button>
+        <div className="grid">
+          {featuredMasalas.map((product) => (
+            <ProductCard key={product.id} product={product} imageType="spice" />
+          ))}
         </div>
       </section>
 
-      <section className="section wrap packet-featured name-slider-section">
+      <section className="section wrap packet-featured">
         <div className="sec-head">
           <h2>Our Packet Masalas</h2>
           <Link to="/products">See all packet masalas</Link>
         </div>
-        <div className="name-slider">
-          <button className="packet-arrow" aria-label="Previous packet masala" onClick={() => movePacket('prev')}><ChevronLeft size={23} /></button>
-          <Link className={`visual-slide slide-${packetDirection}`} to={`/products/${activePacket.id}`} key={activePacket.id}><ProductImage product={activePacket} imageType="packet" /><span>{activePacket.english}</span></Link>
-          <button className="packet-arrow" aria-label="Next packet masala" onClick={() => movePacket('next')}><ChevronRight size={23} /></button>
+        <div className="grid">
+          {featuredPackets.map((product) => (
+            <ProductCard key={product.id} product={product} imageType="packet" />
+          ))}
         </div>
       </section>
 
